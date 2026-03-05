@@ -1,0 +1,45 @@
+<!-- templates/account/signup.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회원가입</title>
+</head>
+<body>
+    <h1>회원가입</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <!-- ✅ 회원가입 폼 -->
+    <form method="post" action="{% url 'accounts:signup' %}">
+        {% csrf_token %}
+
+        <div>
+            <input
+                type="text"
+                name="username"
+                placeholder="아이디"
+                required
+            >
+        </div>
+
+        <div>
+            <input
+                type="password"
+                name="password"
+                placeholder="비밀번호"
+                required
+            >
+        </div>
+
+        <button type="submit">가입하기</button>
+    </form>
+
+    <p>
+        이미 계정이 있나요?
+        <a href="{% url 'accounts:login' %}">로그인</a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>클리어</title>
+</head>
+<body>
+    <h1>🎉 클리어!</h1>
+    <p>방을 탈출했다.</p>
+
+    <!-- 로비로 이동 -->
+<form action="{% url 'game:start' %}" method="get">
+    <button type="submit">로비로 가기</button>
+</form>
+</body>
+</html>

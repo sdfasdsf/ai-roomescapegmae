@@ -1,0 +1,50 @@
+<!-- templates/game/room.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>게임 방 {{ room.room_id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h1 { color: #333; }
+        form { margin-top: 20px; }
+        input[type="text"] { width: 300px; padding: 5px; }
+        button { padding: 5px 10px; margin-left: 5px; }
+        .ai-text { margin-top: 20px; background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>방 {{ room.room_id }}</h1>
+
+    <!-- AI 서술 출력 -->
+    {% if ai_text %}
+        <div class="ai-text">
+            {{ ai_text }}
+        </div>
+    {% endif %}
+
+    <!-- 플레이어 입력 -->
+<form method="post">
+    {% csrf_token %}
+
+    <!-- AI 질문용 입력 -->
+    <input
+        type="text"
+        name="raw_input"
+        placeholder="AI에게 물어볼 행동을 입력"
+        autocomplete="off"
+    >
+
+    <!-- 시스템 정답 입력 -->
+    <input
+        type="text"
+        name="answer_text"
+        placeholder="정답(코드 등)을 입력"
+        autocomplete="off"
+    >
+
+    <button type="submit">입력</button>
+</form>
+
+</body>
+</html>
